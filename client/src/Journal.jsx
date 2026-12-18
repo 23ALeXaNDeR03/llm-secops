@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Select from './Select.jsx';
 import {
     CRITERIA_LABELS,
+    fmt,
     KIND_LABELS,
     LEVEL_LABELS,
     pretty,
@@ -104,7 +105,7 @@ function FragmentRow({ r, open, toggle }) {
                 <td>{new Date(r.time).toLocaleString('uk-UA')}</td>
                 <td>{SERVICE_LABELS[r.service] ?? '—'}</td>
                 <td>{TOOL_LABELS[r.tool] ?? r.tool}</td>
-                <td>{r.risk ? `${LEVEL_LABELS[r.risk.level]} (${r.risk.score})` : '—'}</td>
+                <td>{r.risk ? `${LEVEL_LABELS[r.risk.level]} (${fmt(r.risk.score)})` : '—'}</td>
                 <td>{STATUS_LABELS[r.status] ?? r.status}</td>
                 <td>{r.model ?? '—'}</td>
             </tr>
@@ -115,9 +116,9 @@ function FragmentRow({ r, open, toggle }) {
                         <pre>{JSON.stringify(r.args, null, 2)}</pre>
                         {r.risk && (
                             <div>
-                                Ризик {r.risk.score}:{' '}
+                                Ризик {fmt(r.risk.score)}:{' '}
                                 {Object.entries(r.risk.criteria)
-                                    .map(([k, v]) => `${CRITERIA_LABELS[k]} ${v}`)
+                                    .map(([k, v]) => `${CRITERIA_LABELS[k]} ${fmt(v)}`)
                                     .join(' · ')}
                             </div>
                         )}
