@@ -1,0 +1,67 @@
+/* Вкладка «Сервіси» */
+
+.services-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.services-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.svc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18.55rem, 1fr));
+    gap: 1rem;
+}
+
+.svc {
+    --state: var(--bad);
+    padding: 1rem 1.15rem;
+    border-left: 4px solid var(--state);
+}
+
+.svc.ok {
+    --state: var(--ok);
+}
+
+.svc h3 {
+    margin: 0 0 0.55rem;
+    font-size: 1rem;
+}
+
+.svc .state {
+    margin-bottom: 0.55rem;
+    font-weight: 600;
+}
+
+.svc dl {
+    margin: 0 0 0.7rem;
+    font-size: 0.95rem;
+}
+
+.svc dt {
+    margin-top: 0.45rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.svc dd {
+    margin: 0;
+    word-break: break-all;
+}
+
+.svc .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.svc .checked {
+    margin-top: 0.7rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}

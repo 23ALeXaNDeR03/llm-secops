@@ -1,0 +1,7 @@
+/* Порядок підключення: токени, спільні елементи, екрани */
+@import './base.css';
+@import './ui.css';
+@import './select.css';
+@import './app.css';
+@import './services.css';
+@import './settings.css';

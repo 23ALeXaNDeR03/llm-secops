@@ -1,0 +1,115 @@
+/* Власний випадний список (замість нативного select) */
+
+.select {
+    position: relative;
+}
+
+.select-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    min-width: 11.4rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color var(--duration), border-color var(--duration);
+}
+
+.select-btn:hover:not(:disabled) {
+    background: var(--hover);
+    border-color: var(--border-strong);
+}
+
+.select-btn[aria-expanded='true'] {
+    background: var(--surface);
+    border-color: var(--accent);
+}
+
+.select-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.select-arrow {
+    flex: none;
+    transition: transform var(--duration);
+}
+
+.select-btn[aria-expanded='true'] .select-arrow {
+    transform: rotate(180deg);
+}
+
+.select.compact .select-btn {
+    min-width: 0;
+    padding: 0.2rem 0.7rem;
+    background: var(--bg);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.select.compact .select-btn:hover:not(:disabled) {
+    background: var(--hover);
+}
+
+.select-menu {
+    position: absolute;
+    z-index: 10;
+    min-width: 100%;
+    padding: 0.3rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    box-shadow: var(--shadow-menu);
+}
+
+.select-menu.down {
+    top: calc(100% + 0.35rem);
+    left: 0;
+}
+
+.select-menu.up {
+    right: 0;
+    bottom: calc(100% + 0.35rem);
+}
+
+.select-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border: 0;
+    border-radius: var(--radius-m);
+    background: transparent;
+    color: var(--text);
+    font-size: 0.95rem;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.select.compact .select-item {
+    font-size: 0.85rem;
+}
+
+.select-item:hover,
+.select-item:focus-visible {
+    background: var(--hover);
+    outline: none;
+}
+
+.select-item[aria-selected='true'] {
+    font-weight: 600;
+}
+
+.select-check {
+    display: inline-flex;
+    width: 1em;
+    height: 1em;
+}

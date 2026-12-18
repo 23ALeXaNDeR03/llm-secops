@@ -1,0 +1,90 @@
+/* Токени дизайну, скидання та базові правила */
+
+:root {
+    /* поверхні й текст */
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --text: #1c2330;
+    --muted: #646c7a;
+    --border: #e3e6eb;
+    --border-strong: #c3c9d4;
+
+    /* допоміжні фони */
+    --hover: #eef0f4;
+    --pressed: #e3e6eb;
+    --subtle: #f8f9fb;
+    --code-bg: #eceff3;
+    --track: #e8ebf0;
+
+    /* акцент */
+    --accent: #2b3648;
+    --accent-hover: #3a4760;
+    --on-accent: #ffffff;
+
+    /* стани */
+    --ok: #1f9d55;
+    --warn: #d98e04;
+    --bad: #c23b3b;
+    --warn-bg: #fdf3dc;
+    --warn-text: #7a5200;
+    --warn-border: #f0d9a0;
+    --bad-bg: #fdecec;
+    --bad-text: #8f2a2a;
+    --bad-border: #f3c6c6;
+
+    /* верхня панель */
+    --header: #1c2330;
+    --on-header: #ffffff;
+    --on-header-muted: #b3bbc8;
+    --header-accent: #ffffff;
+    --ok-on-dark: #4cc38a;
+    --bad-on-dark: #ef7b7b;
+
+    /* форма */
+    --radius-s: 0.3rem;
+    --radius-m: 0.45rem;
+    --radius-l: 0.55rem;
+    --radius-pill: 1rem;
+    --shadow-menu: 0 0.4rem 1.2rem rgba(28, 35, 48, 0.14);
+
+    /* розміри колонок і відступи */
+    --gutter: 1.7rem;
+    --page-width: 71.45rem;
+    --chat-width: 54.3rem;
+    --input-width: calc(var(--chat-width) - 2 * var(--gutter));
+
+    /* шрифти й анімація */
+    --font-mono: ui-monospace, Consolas, monospace;
+    --duration: 0.15s;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Адаптивний масштаб: 14 px до 1200 px завширшки, далі плавно до 22 px */
+html {
+    font-size: clamp(14px, 0.5vw + 8px, 22px);
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 1rem/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}

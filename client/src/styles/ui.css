@@ -1,0 +1,237 @@
+/* Спільні елементи інтерфейсу */
+
+/* Контейнер сторінки (журнал, сервіси, інструменти, конфігурація) */
+.page {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: var(--gutter);
+}
+
+/* Картка */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+}
+
+/* Кнопки */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1.15rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-l);
+    background: var(--accent);
+    color: var(--on-accent);
+    cursor: pointer;
+    transition: background-color var(--duration), border-color var(--duration);
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.btn:active:not(:disabled) {
+    background: var(--header);
+}
+
+.btn.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn.secondary:hover:not(:disabled) {
+    background: var(--hover);
+    border-color: var(--border-strong);
+}
+
+.btn.secondary:active:not(:disabled) {
+    background: var(--pressed);
+}
+
+.btn.small {
+    gap: 0.35rem;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.85rem;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+a.btn {
+    text-decoration: none;
+}
+
+/* Мітки */
+.badge {
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--warn-border);
+    border-radius: var(--radius-pill);
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.badge.neutral {
+    background: var(--code-bg);
+    border-color: var(--border);
+    color: var(--muted);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.chip {
+    padding: 0.1rem 0.55rem;
+    border-radius: var(--radius-s);
+    background: var(--code-bg);
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.mono {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* Блоки коду */
+.call pre,
+.confirm pre,
+.table .detail pre {
+    max-height: 18.55rem;
+    padding: 0.55rem 0.7rem;
+    overflow: auto;
+    border-radius: var(--radius-m);
+    background: var(--code-bg);
+    color: var(--text);
+    font: 0.85rem var(--font-mono);
+}
+
+/* Повідомлення про помилку */
+.msg.error {
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--bad-border);
+    border-radius: var(--radius-l);
+    background: var(--bad-bg);
+    color: var(--bad-text);
+}
+
+/* Індикатор стану */
+.dot {
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+.dot.done {
+    background: var(--ok);
+}
+
+.dot.error,
+.dot.rejected_by_user,
+.dot.rejected_by_system {
+    background: var(--bad);
+}
+
+/* Смуга-шкала (ризик, ваги). Колір задає --meter-color */
+.meter {
+    display: block;
+    height: 0.45rem;
+    border-radius: var(--radius-s);
+    background: var(--track);
+}
+
+.meter>span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--meter-color, var(--accent));
+}
+
+/* Фільтри над таблицею */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+}
+
+.filters .count {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Таблиця */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+}
+
+.table th,
+.table td {
+    padding: 0.55rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.table th {
+    background: var(--hover);
+    font-weight: 600;
+}
+
+.table .row {
+    cursor: pointer;
+}
+
+.table .row:hover {
+    background: var(--subtle);
+}
+
+.table .detail td {
+    background: var(--subtle);
+}
+
+.table .detail pre {
+    margin: 0.3rem 0 0.55rem;
+}
+
+.empty-row {
+    text-align: center !important;
+    color: var(--muted);
+}
+
+/* Обертання піктограми під час завантаження */
+.spin {
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 720px) {
+    .page {
+        overflow-x: auto;
+    }
+}

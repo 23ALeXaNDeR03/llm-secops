@@ -1,0 +1,466 @@
+/* Каркас застосунку: верхня панель, чат, картка підтвердження, поле введення */
+
+.app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Верхня панель */
+.header {
+    padding: 0.85rem var(--gutter);
+    background: var(--header);
+}
+
+.header-inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand {
+    min-width: 0;
+}
+
+.header h1 {
+    margin: 0;
+    color: var(--on-header);
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.header p {
+    margin: 0;
+    color: var(--on-header-muted);
+    font-size: 0.85rem;
+}
+
+.tabs {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: var(--radius-s) var(--radius-s) 0 0;
+    background: transparent;
+    color: var(--on-header-muted);
+    cursor: pointer;
+    transition: background-color var(--duration), color var(--duration);
+}
+
+.tab:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--on-header);
+}
+
+.tab:focus-visible {
+    outline-color: var(--on-header);
+    outline-offset: -2px;
+}
+
+.tab.active {
+    border-bottom-color: var(--header-accent);
+    color: var(--on-header);
+    font-weight: 600;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-left: auto;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius-pill);
+    color: var(--on-header);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.pill .dot {
+    background: var(--warn);
+}
+
+.pill.ok .dot {
+    background: var(--ok-on-dark);
+}
+
+.pill.bad .dot {
+    background: var(--bad-on-dark);
+}
+
+/* Область чату */
+.chat {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.chat-inner {
+    max-width: var(--chat-width);
+    margin: 0 auto;
+    padding: var(--gutter) var(--gutter) 0.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.empty {
+    margin: 4.3rem auto 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+.empty h2 {
+    margin: 0 0 0.45rem;
+    color: var(--text);
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.empty p {
+    margin: 0 0 1.3rem;
+}
+
+.examples {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
+.example {
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color var(--duration), border-color var(--duration);
+}
+
+.example:hover {
+    border-color: var(--accent);
+    background: var(--hover);
+}
+
+/* Повідомлення */
+.msg.user {
+    align-self: flex-end;
+    max-width: 80%;
+    padding: 0.55rem 1rem;
+    border-radius: 1rem 1rem var(--radius-s) 1rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    white-space: pre-wrap;
+}
+
+.msg.bot {
+    max-width: 100%;
+}
+
+.msg.bot> :first-child {
+    margin-top: 0;
+}
+
+.msg.bot> :last-child {
+    margin-bottom: 0;
+}
+
+.msg.bot p {
+    margin: 0 0 0.55rem;
+}
+
+.msg.bot ul,
+.msg.bot ol {
+    margin: 0 0 0.55rem;
+    padding-left: 1.45rem;
+}
+
+.msg.bot code {
+    padding: 0.05rem 0.35rem;
+    border-radius: var(--radius-s);
+    background: var(--code-bg);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+}
+
+.retry-note {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.verify {
+    margin-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.verify.bad {
+    color: var(--bad);
+}
+
+.thinking {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Картки викликів */
+.calls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.call {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.95rem;
+}
+
+.call .label {
+    font-weight: 600;
+}
+
+.call .status {
+    color: var(--muted);
+}
+
+.call .args {
+    padding: 0.05rem 0.45rem;
+    border-radius: var(--radius-s);
+    background: var(--code-bg);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.call details {
+    width: 100%;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.call details summary {
+    cursor: pointer;
+}
+
+.call details pre {
+    margin: 0.45rem 0 0.15rem;
+}
+
+/* Картка підтвердження. Колір рівня ризику задає --level */
+.confirm {
+    --level: var(--warn);
+    padding: 0.85rem 1rem;
+    border-left: 4px solid var(--level);
+}
+
+.confirm.low {
+    --level: var(--ok);
+}
+
+.confirm.high {
+    --level: var(--bad);
+}
+
+.confirm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    margin-bottom: 0.15rem;
+}
+
+.confirm-head h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.confirm .hint {
+    margin: 0 0 0.55rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.confirm .target {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1rem;
+    margin: 0 0 0.7rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    font-size: 0.9rem;
+}
+
+.confirm .target dt {
+    color: var(--muted);
+}
+
+.confirm .target dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.confirm .target-warn {
+    margin: 0 0 0.7rem;
+    padding: 0.5rem 0.8rem;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: var(--radius-m);
+    color: var(--warn-text);
+    font-size: 0.9rem;
+}
+
+.confirm pre {
+    margin: 0 0 0.7rem;
+}
+
+.riskrow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.7rem;
+    margin-bottom: 0.3rem;
+}
+
+.riskrow .name {
+    font-weight: 600;
+}
+
+.riskrow .evid {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.confirm .meter {
+    --meter-color: var(--level);
+    position: relative;
+    margin-bottom: 0.7rem;
+}
+
+.confirm .meter .tick {
+    position: absolute;
+    top: -0.2rem;
+    bottom: -0.2rem;
+    width: 1px;
+    background: var(--muted);
+}
+
+.confirm .chips {
+    margin-bottom: 0.7rem;
+}
+
+.buttons {
+    display: flex;
+    gap: 0.55rem;
+}
+
+.decided {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Смуга «Хід виконання» */
+.flow {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.flow-inner {
+    max-width: var(--chat-width);
+    margin: 0 auto;
+    padding: 0.55rem var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    font-size: 0.85rem;
+}
+
+.flow-inner b {
+    margin-right: 0.3rem;
+}
+
+.flow .ar,
+.flow .fs,
+.flow .fs.done {
+    color: var(--muted);
+}
+
+.flow .fs.cur {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.flow .fs.bad {
+    color: var(--bad);
+    font-weight: 600;
+}
+
+/* Поле введення */
+.input-bar {
+    padding: 0.85rem var(--gutter) 0.55rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.input-inner {
+    max-width: var(--input-width);
+    margin: 0 auto;
+    display: flex;
+    gap: 0.55rem;
+}
+
+.input-inner input {
+    flex: 1;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--bg);
+    font: inherit;
+    outline: none;
+}
+
+.input-inner input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+}
+
+.model-row {
+    max-width: var(--input-width);
+    margin: 0.45rem auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.model-row .btn.small {
+    margin-right: auto;
+}
+
+@media (max-width: 720px) {
+    .header-inner {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}
